@@ -1,0 +1,201 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative; /* Needed for absolute positioning of background */
+            overflow: hidden;
+            background-color: #0b0f1a; /* Fallback color */
+        }
+
+        /* --- Background Styling --- */
+        .background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Keep it behind the login card */
+            
+            /* Background image URL - REPLACE THIS with your desired image */
+            background-image: url('https://th.bing.com/th/id/OIP.r40R5hLvEyRbtwIopUrD0wHaHa?w=161&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Optional: Add a subtle overlay for contrast */
+        .background-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Dark semi-transparent overlay */
+        }
+
+        /* --- Login Card Container and Centering --- */
+        .login-container {
+            position: relative; /* Bring it above the background (z-index: 1) */
+            z-index: 10;
+            width: 100%;
+            max-width: 400px; /* Max width for the card */
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white for a modern look */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Soft shadow */
+            text-align: center;
+            backdrop-filter: blur(5px); /* Add a subtle blur effect on modern browsers */
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .login-card h2 {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .login-card p {
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* --- Form Styling --- */
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #007bff; /* Highlight on focus */
+            outline: none;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .login-button:hover {
+            background-color: #0056b3;
+        }
+
+        .login-button:active {
+            transform: scale(0.99);
+        }
+
+        .forgot-link {
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .forgot-link a {
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-link a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        /* --- Sign Up Prompt --- */
+        .signup-prompt {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .signup-prompt a {
+            color: #28a745; /* Green for Sign Up link */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-prompt a:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .auth-message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.95em;
+            display: none;
+        }
+
+        .auth-message.success {
+            background-color: #e6f4ea;
+            color: #1f6f3b;
+            border: 1px solid #b7e2c7;
+            display: block;
+        }
+
+        .auth-message.error {
+            background-color: #fbeaea;
+            color: #9f2a2a;
+            border: 1px solid #f0c2c2;
+            display: block;
+        }
+
+        .switch-auth {
+            margin-top: 15px;
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .switch-auth a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .switch-auth a:hover {
+            text-decoration: underline;
+        }
+    
