@@ -1,16 +1,31 @@
-// Firebase configuration
-// Your Firebase project settings.
-const firebaseConfig = {
-    apiKey: "AIzaSyCawHQWzjDfCfAUtGgTm1ezSXHqdUweaCk",
-    authDomain: "login-section-bb607.firebaseapp.com",
-    projectId: "login-section-bb607",
-    storageBucket: "login-section-bb607.firebasestorage.app",
-    messagingSenderId: "467537916792",
-    appId: "1:467537916792:web:53ce6a48aa54965dbcce8d"
-};
+// Load Firebase configuration from .env
+async function loadFirebaseConfig() {
+    const response = await fetch('./.env');
+    if (!response.ok) {
+        throw new Error('Unable to load .env file.');
+    }
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
+    const text = await response.text();
+    const config = {};
+
+    text.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) return;
+        const [key, ...rest] = trimmed.split('=');
+        config[key.trim()] = rest.join('=').trim();
+    });
+
+    return {
+        apiKey: config.API_KEY,
+        authDomain: config.AUTH_DOMAIN,
+        projectId: config.PROJECT_ID,
+        storageBucket: config.STORAGE_BUCKET,
+        messagingSenderId: config.MESSAGING_SENDER_ID,
+        appId: config.APP_ID
+    };
+}
+
+let auth;
 
 const loginForm = document.getElementById('login-form');
 const signupForm = document.getElementById('signup-form');
@@ -66,6 +81,11 @@ loginForm.addEventListener('submit', function(event) {
         return;
     }
 
+    if (!auth) {
+        showMessage('Firebase is still loading. Please wait and try again.', 'error');
+        return;
+    }
+
     auth.signInWithEmailAndPassword(email, password)
         .then(() => {
             showMessage('Login successful! Redirecting...', 'success');
@@ -94,6 +114,11 @@ signupForm.addEventListener('submit', function(event) {
         return;
     }
 
+    if (!auth) {
+        showMessage('Firebase is still loading. Please wait and try again.', 'error');
+        return;
+    }
+
     auth.createUserWithEmailAndPassword(email, password)
         .then(() => {
             showMessage('Account created successfully! You can now log in.', 'success');
@@ -116,6 +141,11 @@ forgotPasswordLink.addEventListener('click', function(event) {
         return;
     }
 
+    if (!auth) {
+        showMessage('Firebase is still loading. Please wait and try again.', 'error');
+        return;
+    }
+
     auth.sendPasswordResetEmail(email)
         .then(() => {
             showMessage('Password reset email sent. Check your inbox.', 'success');
@@ -125,5 +155,16 @@ forgotPasswordLink.addEventListener('click', function(event) {
         });
 });
 
-// Keep UI in login mode initially.
-toggleAuthView('login');
+async function initFirebase() {
+    try {
+        const firebaseConfig = await loadFirebaseConfig();
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        toggleAuthView('login');
+    } catch (error) {
+        showMessage('Firebase config load failed. Ensure .env exists and is served.', 'error');
+        console.error(error);
+    }
+}
+
+initFirebase();
